@@ -1,0 +1,55 @@
+# [Project Name]
+
+## Purpose
+
+[One or two sentences on what this project is and who it serves.]
+
+## Tech Stack
+
+- Language: [TypeScript / Python / Go]
+- Framework: [Next.js / FastAPI / Express]
+- Database: [Postgres / SQLite]
+- Tests: [Vitest / Pytest]
+- Deploy: [Vercel / Fly.io]
+
+## Key Locations
+
+- App entry: `app/page.tsx`
+- API routes: `app/api/`
+- Components: `components/`
+- Tests: `__tests__/` or alongside source as `*.test.ts`
+- Config: `next.config.ts`, `tailwind.config.ts`
+
+## How to Run
+
+```bash
+npm install
+npm run dev          # local server on :3000
+npm run test         # run tests
+npm run build        # production build
+```
+
+## Conventions
+
+- TypeScript strict mode is on. No `any` types without a comment explaining why.
+- Components are colocated with their tests when they have meaningful logic.
+- Server actions live in `app/actions/`, never inside component files.
+- Database queries go through `lib/db/`. Don't inline SQL in route handlers.
+- Use the existing utilities in `lib/utils.ts` before adding new helpers.
+
+## Deployment
+
+- `main` auto-deploys to production via [Vercel / your CI].
+- All other branches deploy to a preview URL.
+- Never push to `main` directly. Open a PR.
+
+## Testing Approach
+
+- Unit tests for business logic in `lib/`
+- Integration tests for API routes
+- E2E tests via [Playwright / Cypress] for critical user flows
+- Run `npm test` before opening any PR
+
+## Things Claude Should Know
+
+[Anything specific to this codebase: legacy decisions, gotchas, in-progress migrations, etc.]

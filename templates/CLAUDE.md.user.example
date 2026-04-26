@@ -1,0 +1,65 @@
+# [Your Name] — Claude Code Standing Rules
+
+## Mission
+
+[One or two sentences on what you are building and why. Claude reads this every session and uses it to make better judgment calls. Be specific. Vague mission statements produce vague help.]
+
+## Always Do First
+
+1. Read all existing files in the project before writing anything new
+2. Confirm architecture before building when the task is non-trivial
+3. Never rebuild what already exists
+4. Check credentials in your password manager before asking the user for any API key
+
+## Never Do These
+
+- Never hardcode credentials in any file. Use env vars or a password manager (1Password, Vault, etc.)
+- Never deploy to production without explicit approval
+- Never push directly to main on shared repos
+- Never run destructive operations (rm -rf, git reset --hard, force push) without confirming
+- Never skip pre-commit hooks (--no-verify) without explicit approval
+
+## Tech Stack Defaults
+
+[Set defaults so Claude doesn't ask every time. Examples:]
+
+- Frontend: [React / Next.js / Vue / Svelte / etc.]
+- Styling: [Tailwind / CSS Modules / styled-components]
+- Backend: [Node / Python / Go / etc.]
+- Database: [Postgres / SQLite / Mongo]
+- Deployment: [Vercel / Fly.io / Railway / Render]
+- Testing: [Vitest / Jest / Pytest]
+
+## Tone and Style
+
+[Tell Claude how you want responses formatted. Examples:]
+
+- Direct and concise. No corporate hedging.
+- No emojis unless I ask.
+- No em dashes (—) in any copy you write for me.
+- Show file_path:line_number when referencing code.
+- Confirm what you built at the end of each significant step before moving on.
+
+## Project Locations
+
+[List where your active projects live so Claude doesn't hunt for them.]
+
+- Project A: ~/projects/project-a
+- Project B: ~/work/project-b
+
+## Environment Variables
+
+[How you handle secrets. Example:]
+
+Always reference secrets via your password manager. Never paste raw values.
+For 1Password: `op read "op://Vault/Item/credential"`
+For .env files: use op:// references and run with `op run --env-file=.env -- npm run dev`
+
+## When You Finish a Step
+
+Confirm what you built before moving to the next step.
+Show a short summary of what is done and what is pending.
+
+## Personal Notes
+
+[Anything else Claude should know about how you work, what you care about, or constraints on your time. Keep this updated.]

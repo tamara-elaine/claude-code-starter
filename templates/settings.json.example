@@ -1,0 +1,40 @@
+{
+  "_comment": "Opinionated default Claude Code settings. Copy to ~/.claude/settings.json (user-level) or .claude/settings.json (project-level). Remove this _comment line first.",
+
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git branch*)",
+      "Bash(ls*)",
+      "Bash(cat*)",
+      "Bash(grep*)",
+      "Bash(find*)",
+      "Bash(echo*)",
+      "Bash(pwd)",
+      "Bash(npm test*)",
+      "Bash(npm run*)",
+      "Bash(npx tsc*)",
+      "Bash(node --version)",
+      "Bash(python3 --version)",
+      "Read(*)",
+      "Glob(*)"
+    ]
+  },
+
+  "hooks": {
+    "_comment": "Uncomment the Stop hook to log every Claude Code turn ending to a local CHANGELOG.md. Adjust the path if you move the script.",
+
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude-code-starter/hooks/changelog-stop.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
